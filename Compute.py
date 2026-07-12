@@ -126,11 +126,6 @@ class ThreeDBackend:
 
         self.matShaders = {}
 
-        self.skyTex = None
-        self.skyHemiLight = [0.1,0.2,0.4]
-
-        self.useOpSM = False
-
         self.uInfo = None
 
         self.particleSystems = []
@@ -139,10 +134,7 @@ class ThreeDBackend:
         self.H2 = int(self.H/2)
 
         self.pos = np.array([0., 0., 0.])
-        self.vc = self.viewCoords()
 
-        self.camSpeed = 0.3
-        self.speed = np.array([0., 0., 0.])
         self.svert = 0
         self.shorz = 0
         self.mouseSensitivity = 20
@@ -156,17 +148,9 @@ class ThreeDBackend:
         self.shadowCams = []
         self.ambLight = 0.2
 
-        self.drawAxes = True
-        self.axPoints = np.array([[0,0,0],[1,0,0],[0,1,0],[0,0,1]],
-                                 dtype="float")*0.25
-        self.baseAxPoints = np.array(self.axPoints)
-
         self.maxFPS = 66
 
         self.VRMode = False
-
-        self.selecting = False
-        self.genNewBones = False
 
         if not os.path.isdir(PATH + "Screenshots"):
             os.mkdir(PATH + "Screenshots")
@@ -187,12 +171,6 @@ class ThreeDBackend:
             return self.texLoadManager.loadTex(len(self.vtextures),
                                                tex, cgamma, texMul)
         return getTexture(tex, cgamma, texMul, raw=raw)
-
-    def enableDOF(self, dofR=24, rad=0.2, di=4):
-        pass
-
-    def dofScreenshot(self):
-        pass
 
     def setFOV(self, fovx, scale=None):
         if fovx is not None:
@@ -282,14 +260,9 @@ class ThreeDBackend:
             tex = self.texAlphas[mat['alpha']]
             self.draw.addTexAlpha(
                 tex, name=mat['alpha'],
-                mipLvl=mat['alphaMip'] if 'alphaMip' in mat else 8)
+                mipLvl=mat.get('alphaMip', 8))
 
         del self.texAlphas
-
-        if self.genNewBones:
-            self.vertBones = []
-            for i in self.vertLight:
-                self.vertBones.append(np.zeros((i.shape[0], 3), dtype="int"))
 
         for i in range(len(self.vertBones)):
             if 'genBone' in self.matShaders[i]:
@@ -365,12 +338,11 @@ class ThreeDBackend:
 
     def startRender(self):
 
-        self.vc = self.viewCoords()
         if not self.VRMode:
             self.vMat = np.stack((self.vv,self.vVhorz(),self.vVvert()))
 
         if self.frameNum > 0:
-            self.draw.setPos(self.vc)
+            self.draw.setPos(self.pos)
             self.draw.setVM(self.vMat)
 
         self.draw.clearZBuffer()
@@ -380,7 +352,6 @@ class ThreeDBackend:
             self.matShaders,
             mask=self.renderMask,
             shadowIds=s,
-            useOpacitySM=self.useOpSM,
             stage=self.stage)
 
         cc = []
@@ -494,9 +465,6 @@ class ThreeDBackend:
         self.draw.clearShadowMap(i)
         self.draw.shadowMap(i, castObjs, self.matShaders, bias)
 
-    def viewCoords(self):
-        return self.pos
-
     def viewVec(self):
         v = np.array([sin(self.α) * cos(self.β),
                       -sin(self.β),
@@ -545,7 +513,6 @@ class ThreeDBackend:
 
     def runBackend(self):
         self.doQuit = False
-        self.pendingShader = True
         frontReady = False
 
         print("waiting for frontend", end="")
