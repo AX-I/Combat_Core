@@ -952,7 +952,6 @@ class CombatMenu(Frame, ImgUtils.NPCanvas):
         except TclError: pass
 
     def switchBackend(self, e=None):
-        return
         for _ in range(self.devls.size()):
             self.devls.delete(0)
 
