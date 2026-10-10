@@ -408,7 +408,7 @@ class CombatMenu(Frame, ImgUtils.NPCanvas):
                            bg="#f2f2ff", highlightbackground="#00D")
 
         a = OpsConv.getSettings(False)
-        if a["Uname"] is 0:
+        if a["Uname"] == '0':
             un = "User" + str(random.randint(0, 1000))
         else: un = a["Uname"]
         self.lSet = a
