@@ -562,7 +562,8 @@ class CombatApp(ThreeDBackend, AI.AIManager, Anim.AnimManager):
             for tn in self.players[self.selchar]['ctexn']:
                 mtl = self.matShaders[tn]
                 if not mtl.get('orig_cull', False):
-                    del mtl['cull']
+                    try: del mtl['cull']
+                    except KeyError: pass
 
     def tgTM1(self):
         tm = ('gamma', 'reinhard', 'reinhard2', 'aces')
