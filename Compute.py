@@ -513,7 +513,7 @@ class ThreeDBackend:
         v = np.array([sin(a2), 0, cos(a2)])
         return -v
 
-    def doEvent(self, action):
+    def rotateView(self, action):
         self.α += action[1]
         self.β += action[2]
 
@@ -524,14 +524,6 @@ class ThreeDBackend:
         elif key == "l": self.shorz = -1
         elif key == "ZV": self.svert = 0
         elif key == "ZH": self.shorz = 0
-
-    def pan(self, d):
-        dx = d[0]
-        dy = d[1]
-        self.pos += np.array([
-            -(dx * cos(self.α) - dy * sin(self.β) * sin(self.α)),
-            dy * cos(self.β),
-            dx * sin(self.α) + dy * sin(self.β) * cos(self.α)])
 
     @profile(stdout=profileRenderTxt, filename='profile/render.pstats')
     def renderMethod(self):
@@ -606,9 +598,9 @@ class ThreeDBackend:
 
         if action is None:
             self.doQuit = True
-        elif action[0] == "event":
-            self.doEvent(action)
-        elif action[0] == "eventk":
+        elif action[0] == "eventR":
+            self.rotateView(action)
+        elif action[0] == "eventK":
             self.moveKey(action[1])
         elif action in self.handles:
             self.handles[action]()

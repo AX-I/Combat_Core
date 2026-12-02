@@ -424,13 +424,10 @@ class ThreeDVisualizer(CombatMenu, Frame, NPCanvas):
                          quality=91, subsampling='4:4:4')
 
     def sendKey(self, key):
-        try: self.evtQ.put_nowait(("eventk", key))
+        try: self.evtQ.put_nowait(("eventK", key))
         except Full: self.full += 1
     def sendRot(self, r1, r2):
-        try: self.evtQ.put_nowait(("event", r1, r2))
-        except Full: self.full += 1
-    def sendPan(self, r):
-        try: self.evtQ.put_nowait(("eventp", r))
+        try: self.evtQ.put_nowait(("eventR", r1, r2))
         except Full: self.full += 1
 
     def render(self, data):
