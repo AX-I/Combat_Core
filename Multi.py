@@ -1037,7 +1037,7 @@ class CombatApp(ThreeDBackend, AI.AIManager, Anim.AnimManager):
             normal='Z2H')
         self.addPlayer(self.vertObjects[-1])
 
-        self.addPlayerModel("L3/L3.obj")
+        self.addPlayerModel("L3/L3Correct.obj")
         t1 = self.vertObjects[-1]
         t2 = self.vertObjects[-2]
         extractByUV(t1, t2, 0.5,0.75,0,0.25)
