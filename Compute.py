@@ -416,7 +416,8 @@ class ThreeDBackend:
         if self.VRMode:
             self.submitVR()
 
-        return [self.rgb, None, self.selecting, (self.pos, self.vv), self.uInfo]
+        return {'rgb':self.rgb, 'camData': (self.pos, self.vv),
+                'uInfo':self.uInfo}
 
     def submitVR(self):
         if self.GL:
@@ -544,7 +545,7 @@ class ThreeDBackend:
         self.frameUpdate()
 
         r = self.finishRender()
-        data = ("render", np.array(r, dtype="object"))
+        data = ("render", r)
         try:
             self.P.put_nowait(data)
         except Full:

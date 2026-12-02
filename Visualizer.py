@@ -436,12 +436,10 @@ class ThreeDVisualizer(CombatMenu, Frame, NPCanvas):
     def render(self, data):
         self.frameKeys = {}
 
-        rgb = data[0]
-        ax = data[1]
-        select = data[2]
-        self.pos, self.vv = data[3]
-        try: uInfo = data[4]
-        except IndexError: uInfo = None
+        rgb = data['rgb']
+        self.pos, self.vv = data['camData']
+        try: uInfo = data['uInfo']
+        except KeyError: uInfo = None
         
         fr = rgb
         
