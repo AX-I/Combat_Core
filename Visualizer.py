@@ -70,14 +70,13 @@ from ImgUtils import NPCanvas
 
 
 class ThreeDVisualizer(CombatMenu, Frame, NPCanvas):
-    def __init__(self, pipe, eq, infQ,
+    def __init__(self, pipe, evtQ,
                  width, height,
                  mouseSensitivity=20,
                  downSample=1):
 
         self.P = pipe
-        self.evtQ = eq
-        self.infQ = infQ
+        self.evtQ = evtQ
 
         root = Tk()
         super().__init__(root)
