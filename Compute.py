@@ -83,7 +83,7 @@ def getTexture(fn, cgamma=True, texMul=1, raw=False):
 class ThreeDBackend:
     def __init__(self, width, height,
                  scale=600, fovx=None,
-                 downSample=1, record=None):
+                 downSample=1):
 
         pipe = rec = mp.Queue(1)
 
@@ -132,7 +132,6 @@ class ThreeDBackend:
         self.useOpSM = False
 
         self.uInfo = None
-        self.recVideo = False
 
         self.particleSystems = []
 
@@ -172,12 +171,11 @@ class ThreeDBackend:
         if not os.path.isdir(PATH + "Screenshots"):
             os.mkdir(PATH + "Screenshots")
 
-        self.record = record
         self.batchKB = None
 
         bargs = (self.recP, self.evtQ, self.infQ,
                  self.W, self.H, self.mouseSensitivity,
-                 self.downSample, self.recVideo)
+                 self.downSample)
         self.frontend = mp.Process(target=VS.runGUI, args=bargs, name="UI")
 
         self.frontend.start()

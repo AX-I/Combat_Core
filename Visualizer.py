@@ -73,7 +73,7 @@ class ThreeDVisualizer(CombatMenu, Frame, NPCanvas):
     def __init__(self, pipe, eq, infQ,
                  width, height,
                  mouseSensitivity=20,
-                 downSample=1, record=False):
+                 downSample=1):
 
         self.P = pipe
         self.evtQ = eq
@@ -119,8 +119,6 @@ class ThreeDVisualizer(CombatMenu, Frame, NPCanvas):
         except: pass
         
         self.activeFS = True
-
-        self.recVideo = False
         
         self.frameKeys = {}
 
@@ -181,9 +179,6 @@ class ThreeDVisualizer(CombatMenu, Frame, NPCanvas):
         self.timeStart = time.time()
         self.totTime = 0
         self.frameNum = 0
-
-        self.recVideo = bool(self.lSet["Record"])
-        self.recVideo = False
 
         if PLATFORM == "win32":
             self.DC = win32gui.GetDC(self.d.winfo_id())
@@ -546,9 +541,6 @@ class ThreeDVisualizer(CombatMenu, Frame, NPCanvas):
             self.drawTextNP(fr, "Zoom", (0,0,0), self.cFont,
                           (self.H2-45, self.W2-55), blur=0)
 
-        if self.recVideo:
-            self.VIDOUT.write(fr.astype("uint8")[:,:,::-1])
-
         self._render(fr)
 
     def _render(self, fr, dibfmt=False):
@@ -601,8 +593,6 @@ class ThreeDVisualizer(CombatMenu, Frame, NPCanvas):
         except Full: pass
     
     def finish(self):
-        if self.recVideo:
-            self.VIDOUT.release()
         try:
             while not self.P.empty():
                 self.P.get(True, 0.5)
