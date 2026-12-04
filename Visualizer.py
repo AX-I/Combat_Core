@@ -634,6 +634,8 @@ def runGUI(P, *args):
         print("UI closed")
         if hasattr(app, "selfServe"):
             app.selfServe.terminate()
+        if hasattr(app, 'selfRoute'):
+            app.selfRoute.terminate()
         if hasattr(app, "SM"):
             app.SM.terminate()
 
