@@ -689,11 +689,10 @@ class CombatMenu(Frame, ImgUtils.NPCanvas):
         else:
             self.gameList = {gd:[]}
 
-        self.NSPECIAL = 1
-        self.charNames = ["Autumn",
-                          "Samus", "Zelda BotW",   "Link BotW",
-                          "Louis", "Zelda TP",     "Link TP",
-                          "Ahri",  "Stormtrooper", "Vader"]
+        with open('../Models/CharNames.json') as fi:
+            charData = json.load(fi)
+        self.NSPECIAL = charData['NSPECIAL']
+        self.charNames = charData['charNames']
 
         self.stb = []
         cmds = [lambda: self.selChar(0), lambda: self.selChar(1),
