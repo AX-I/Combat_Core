@@ -20,13 +20,11 @@
 
 # HTTP host
 
-from http.server import *
+from http.server import HTTPServer, BaseHTTPRequestHandler
 import socket
-import time, random, json
-import sys
+import time, json
 
 import numpy.random as nr
-from urllib.parse import unquote
 import socketserver
 import ssl
 
@@ -56,7 +54,7 @@ def parseArg(s):
     return data
 
 class CombatRequestHandler(BaseHTTPRequestHandler):
-    version_string = lambda x: "AXICombatServer/1.0"
+    version_string = lambda: "AXICombatServer/1.0"
 
     def send_response(self, code, message=None):
         self.send_response_only(code, message)
@@ -92,12 +90,11 @@ class CombatRequestHandler(BaseHTTPRequestHandler):
         raw = self.rfile.read(n).decode("utf-8")
         data = parseArg(raw)
         un = data["Uname"].replace("+", " ")
-        try:
-            if un.startswith("CPU"):
-                self.send_response(403, "Username taken")
-                self.end_headers()
-                return
-        except: pass
+
+        if un.startswith("CPU"):
+            self.send_response(403, "Username taken")
+            self.end_headers()
+            return
 
         if un in self.server.users:
             if self.client_address[0] != self.server.users[un]:
@@ -111,7 +108,7 @@ class CombatRequestHandler(BaseHTTPRequestHandler):
 
 
     def newGame(self):
-        global gRand1, gRand2, gRandX, gCount
+        global gCount
 
         data = parseArg(self.path.split("?")[1])
         stage = data["stage"]
