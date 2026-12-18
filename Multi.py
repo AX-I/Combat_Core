@@ -28,7 +28,7 @@ import numpy as np
 import numpy.random as nr
 import random
 import time
-from Utils import viewVec, displayFPS, writeAVShaderDefines
+from Utils import viewVec, raySphereIntersect, displayFPS, writeAVShaderDefines
 
 nr.seed(int((time.time() * 1000) % 1000))
 random.seed(int((time.time() * 1000) % 1000))
