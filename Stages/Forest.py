@@ -302,7 +302,7 @@ def testTempleTrans(self):
 
             step = self.frameTime / (1 + dist/30 * (1 - (t > 4)))
             self.stepPoseLoop(
-                a, a['obj'], self.flashKF, step,
+                a, self.flashKF, step,
                 loop=False, timer='poseFlash')
 
 def frameUpdate(self):
