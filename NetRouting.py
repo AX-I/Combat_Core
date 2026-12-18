@@ -20,13 +20,10 @@
 
 # HTTP routing
 
-from http.server import *
+from http.server import HTTPServer, BaseHTTPRequestHandler
 import socket
-import time, random, json
-import sys
+import time
 
-import numpy.random as nr
-from urllib.parse import unquote
 import socketserver
 import ssl
 
