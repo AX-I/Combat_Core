@@ -2,7 +2,7 @@
 import time
 from math import sin
 import numpy as np
-from PIL import Image, ImageFilter, ImageFont
+from PIL import Image, ImageFont
 
 import os, sys
 
@@ -108,8 +108,6 @@ def mainMenuLayout(self):
     bBlur = 1
     bWidth = 5*resScale
     offset = (self.menuButton.shape[1] + self.menuOrnament.shape[1]) // 2 - 0.5
-
-    h2 = self.H * 0.54
 
 
 
@@ -311,7 +309,6 @@ def mainHandleMouse(self, frame, click=False):
 
     h = self.menuEntry.shape[0]
     w = self.menuEntry.shape[1]
-    h2 = self.H*0.54
 
     xc = self.W*0.8 - self.H*0.56 - self.parx
     yc = self.menuButtonCenters[-1][0] - 0.053*self.H
@@ -427,7 +424,6 @@ def stageSelectLayout(self):
                (self.W2, self.H2), 'alpha',
                effect='roll', effectArg=20*sTime*resScale)
 
-    bBlur = 1
     bWidth = 5*resScale
 
     self.loc = ["Desert", "CB Atrium", "Taiga", "New Stage", "Forest", 'Strachan']
@@ -478,17 +474,6 @@ def stageSelectLayout(self):
 
 
     stageHandleMouse(self, frame)
-
-    
-
-    fills = [yellowFG, yellowFG, yellowFG, yellowFG]
-    blurs = [bBlur, bBlur, bBlur, bBlur]
-
-    #if self.buttonSelect > 0:
-##    for i in range(len(fills)):
-##        if i != self.buttonSelect - 1:
-##            fills[i] = (190,190,190)
-##            blurs[i] = 0
 
 
     self.drawText(frame, 'Back', yellowFG, self.cFont,
@@ -570,7 +555,7 @@ def stageHandleMouse(self, frame, click=False):
     self.buttonSelect = bSel
 
 
-def joinSetup(self):
+def joinSetup(_):
     pass
 
 def joinLayout(self):
