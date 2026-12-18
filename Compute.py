@@ -42,7 +42,7 @@ if DO_PROFILE and (thisprocess == 'MainProcess'):
     profileStartTxt = open('profile/start.txt', 'w')
     profileRenderTxt = open('profile/render.txt', 'w')
 else:
-    def profile(**kwargs):
+    def profile(**_):
         return lambda f: f
     profileStartTxt = None
     profileRenderTxt = None
@@ -221,7 +221,7 @@ class ThreeDBackend:
         else:
             import Ops_CL as Ops
             opts['max_uv'] = len(self.vertPoints)
-            opts['max_particles'] = max([ps.N for ps in self.particleSystems])
+            opts['max_particles'] = max(ps.N for ps in self.particleSystems)
 
         self.draw = Ops.CLDraw(self.W, self.H, **opts)
 
