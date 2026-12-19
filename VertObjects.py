@@ -19,7 +19,6 @@
 # ======== ========
 
 from math import pi
-import numpy
 import numpy as np
 import time
 from Utils import rotMat, anglesToCoords, openZfile
@@ -68,12 +67,12 @@ class VertObject:
         self.animated = False
         self.bones = None
         
-        self.coords = numpy.array(args[1], dtype="float")
+        self.coords = np.array(args[1], dtype="float")
         self.scale = kwargs.get("scale", 1)
         self.angles = [0.,0.,0.]
-        self.rotMat = numpy.array([[1, 0, 0],
-                                   [0, 1, 0],
-                                   [0, 0, 1]])
+        self.rotMat = np.array([[1, 0, 0],
+                                [0, 1, 0],
+                                [0, 0, 1]])
         
         self.boneOffset = kwargs.get("boneOffset", 0)
 
@@ -86,7 +85,7 @@ class VertObject:
 
         self.overrideNorms = None
         if "overrideNorms" in kwargs:
-            self.overrideNorms = numpy.expand_dims(kwargs["overrideNorms"], 0)
+            self.overrideNorms = np.expand_dims(kwargs["overrideNorms"], 0)
         
         if "alpha" in kwargs:
             af = kwargs["alpha"]
@@ -174,7 +173,7 @@ class VertObject:
         if not self.instanced:
             self.cStart = sum(len(p) for p in self.viewer.vertpoints[self.texNum]) * 3
             self.cEnd = self.cStart + self.numWedges * 3
-        self.wedgePoints = numpy.array(self.wedgePoints)
+        self.wedgePoints = np.array(self.wedgePoints)
         if self.overrideNorms is None:
             self.vertNorms = np.array(self.vertNorms).reshape((-1, 3))
             self.vertNorms /= np.expand_dims(np.linalg.norm(self.vertNorms, axis=1), 1)
@@ -222,7 +221,7 @@ class VertObject:
             newpoints = (self.wedgePoints * self.scale) @ self.rotMat + self.coords            
             newnorms = self.vertNorms @ self.rotMat
         else:
-            origin = numpy.expand_dims(origin, 0)
+            origin = np.expand_dims(origin, 0)
             newpoints = ((self.wedgePoints-origin) * self.scale) @ self.rotMat + origin + self.coords
             newnorms = self.vertNorms @ self.rotMat
         self.wedgePoints = newpoints
@@ -251,7 +250,7 @@ class VertObject:
             self.viewer.draw.transform(self.oldRM, self.rotMat, origin,
                                        cStart, cEnd, tn)
 
-        self.oldRM = numpy.array(self.rotMat.T)
+        self.oldRM = np.array(self.rotMat.T)
     
     def appendWedge(self, coords, norms, uv):
         self.wedgePoints.append(coords)
@@ -295,11 +294,11 @@ class VertObject:
 class VertWater0:
     def __init__(self, coords, viewer, pScale,
                  wDir, wLen, wAmp, wSpd, numW):
-        self.wDir = numpy.array(wDir)
+        self.wDir = np.array(wDir)
         self.pS = pScale
-        self.wLen = numpy.array(wLen)
-        self.wAmp = numpy.array(wAmp) * 0.1
-        self.wSpd = numpy.array(wSpd)
+        self.wLen = np.array(wLen)
+        self.wAmp = np.array(wAmp) * 0.1
+        self.wSpd = np.array(wSpd)
         self.numW = numW
         self.hasSetup = False
         self.viewer = viewer
@@ -324,11 +323,11 @@ class VertWater(VertObject):
 
         self.viewer.matShaders[self.texNum]['wave'] = 1
 
-        self.wDir = numpy.array(wDir)
+        self.wDir = np.array(wDir)
         self.pS = pScale
-        self.wLen = numpy.array(wLen)
-        self.wAmp = numpy.array(wAmp) * 0.1 * aScale
-        self.wSpd = numpy.array(wSpd)
+        self.wLen = np.array(wLen)
+        self.wAmp = np.array(wAmp) * 0.1 * aScale
+        self.wSpd = np.array(wSpd)
         self.numW = numW
         self.size = size
         self.estWedges = 1
@@ -351,7 +350,7 @@ class VertWater(VertObject):
 
         self.wedgePoints = np.concatenate((wc, wc2))
 
-        n = numpy.array([[0, 1., 0]] * 3)
+        n = np.array([[0, 1., 0]] * 3)
         self.vertNorms = np.repeat([-n], 2 * self.size * self.size, axis=0)
 
         tx = .999
@@ -422,27 +421,27 @@ class VertSphere(VertObject):
                 p.append(tc)
             self.pts.append(p)
 
-        self.np = numpy.array([0, 1, 0])
-        self.sp = numpy.array([0, -1, 0])
+        self.np = np.array([0, 1, 0])
+        self.sp = np.array([0, -1, 0])
 
         for k in range(n):
-            uv = numpy.array([(1/n, k/n), (0, k/n), (1/n, (k+1)/n)])
-            wc = numpy.array([self.pts[0][k-1], self.sp, self.pts[0][k]])
+            uv = np.array([(1/n, k/n), (0, k/n), (1/n, (k+1)/n)])
+            wc = np.array([self.pts[0][k-1], self.sp, self.pts[0][k]])
             self.appendWedge(wc, -wc, uv)
             
         for i in range(n - 3, -1, -1):
             for j in range(n):
-                uv = numpy.array([((i+1)/n, j/n), ((i+1)/n, (j+1)/n), ((i+2)/n, (j+1)/n)])
-                wc = numpy.array([self.pts[i][j-1], self.pts[i][j], self.pts[i+1][j]])
+                uv = np.array([((i+1)/n, j/n), ((i+1)/n, (j+1)/n), ((i+2)/n, (j+1)/n)])
+                wc = np.array([self.pts[i][j-1], self.pts[i][j], self.pts[i+1][j]])
 
                 self.appendWedge(wc, -wc, uv)
-                uv = numpy.array([((i+1)/n, j/n), ((i+2)/n, (j+1)/n), ((i+2)/n, j/n)])
-                wc = numpy.array([self.pts[i][j-1], self.pts[i+1][j], self.pts[i+1][j-1]])
+                uv = np.array([((i+1)/n, j/n), ((i+2)/n, (j+1)/n), ((i+2)/n, j/n)])
+                wc = np.array([self.pts[i][j-1], self.pts[i+1][j], self.pts[i+1][j-1]])
                 self.appendWedge(wc, -wc, uv)
 
         for k in range(n):
-            uv = numpy.array([((n-1)/n, k/n), ((n-1)/n, (k+1)/n), (1, k/n)])
-            wc = numpy.array([self.pts[-1][k-1], self.pts[-1][k], self.np])
+            uv = np.array([((n-1)/n, k/n), ((n-1)/n, (k+1)/n), (1, k/n)])
+            wc = np.array([self.pts[-1][k-1], self.pts[-1][k], self.np])
             self.appendWedge(wc, -wc, uv)
 
 
@@ -658,7 +657,7 @@ class VertModel(VertObject):
                             tx = [(0,0),(0,0),(0,0)]
                             self.hasTex = False
                         n = [self.vns[int(s.split("/")[2]) - 1] for s in t[1:]]
-                        aw(c, n, numpy.array(tx))
+                        aw(c, n, np.array(tx))
                         if self.animated:
                             self.bones.append([int(s.split("/")[3]) for s in t[1:]])
                 elif t[0] == "vt":
@@ -805,14 +804,14 @@ class VertTerrain0:
                 sm = min(himg.size)
                 himg = himg.crop((0,0,sm,sm))
             if himg.mode == "F":
-                self.heights = numpy.array(himg)
+                self.heights = np.array(himg)
             else:
                 gr = himg.convert("L")
-                hmap = numpy.array(gr)
+                hmap = np.array(gr)
                 self.heights = hmap / 255
                 if maxInf:
                     self.heights[self.heights == 1] = 1000
-            self.size = numpy.array(himg.size) - 1
+            self.size = np.array(himg.size) - 1
         elif type(heights) is np.ndarray:
             self.heights = np.array(heights)
             self.size = np.array(heights.shape) - 1
@@ -826,7 +825,7 @@ class VertTerrain0:
 
     def getHeight(self, x, z):
         """World coords x,z -> world coord y"""
-        landCoord = ((numpy.array([x, 0, z]) - self.coords) / self.scale) @ self.rotMat.T
+        landCoord = ((np.array([x, 0, z]) - self.coords) / self.scale) @ self.rotMat.T
         tex1 = int(landCoord[0] % (self.size[0]+1))
         tex2 = int(landCoord[2] % (self.size[1]+1))
         h = self.heights[tex1, tex2]
@@ -845,7 +844,7 @@ class VertTerrain(VertObject):
         """heights -> array dims (size+1, size+1) OR filename"""
         super().__init__(*args, **ex)
         
-        self.size = numpy.array(size)
+        self.size = np.array(size)
         self.heights = heights
 
         if type(heights) is str: #Filename
@@ -855,17 +854,17 @@ class VertTerrain(VertObject):
                 sm = min(himg.size)
                 himg = himg.crop((0,0,sm,sm))
             if himg.mode == "F":
-                self.heights = numpy.array(himg)
+                self.heights = np.array(himg)
             else:
                 gr = himg.convert("L")
-                hmap = numpy.array(gr)
+                hmap = np.array(gr)
                 self.heights = hmap / 255
-            self.size = numpy.array(himg.size) - 1
+            self.size = np.array(himg.size) - 1
         elif heights is None:
-            self.heights = numpy.zeros(self.size + 1)
+            self.heights = np.zeros(self.size + 1)
         else:
             self.heights = heights
-            self.size = numpy.array(heights.shape) - 1
+            self.size = np.array(heights.shape) - 1
 
         self.heights *= vertScale
         if vertPow != 1:
@@ -878,25 +877,25 @@ class VertTerrain(VertObject):
         self.interpLim = interpLim
 
     def create(self):
-        self.heights = numpy.array(self.heights)
+        self.heights = np.array(self.heights)
         
         self.pts = []
         for i in range(self.size[0] + 1):
-            ri = numpy.repeat(i, self.size[1]+1)
-            rj = numpy.arange(self.size[1]+1)
-            row = numpy.stack((ri, self.heights[i], rj)).T
+            ri = np.repeat(i, self.size[1]+1)
+            rj = np.arange(self.size[1]+1)
+            row = np.stack((ri, self.heights[i], rj)).T
             self.pts.append(row)
         
-        self.pts = numpy.array(self.pts)
+        self.pts = np.array(self.pts)
         
-        self.norms = numpy.empty((self.size[0] + 1, self.size[1] + 1, 3),
-                                 dtype="float")
+        self.norms = np.empty((self.size[0] + 1, self.size[1] + 1, 3),
+                               dtype="float")
         self.norms[0,:] = [0, -1, 0]
         self.norms[-1,:] = [0, -1, 0]
         self.norms[:,0] = [0, -1, 0]
         self.norms[:,-1] = [0, -1, 0]
-        oo = numpy.ones((self.size[0]-1,))
-        zz = numpy.zeros((self.size[0]-1,))
+        oo = np.ones((self.size[0]-1,))
+        zz = np.zeros((self.size[0]-1,))
         p = self.heights[1][1:-1]
         p1 = self.heights[0][1:-1]
         p3 = self.heights[2][1:-1]
@@ -960,7 +959,7 @@ class VertTerrain(VertObject):
 
     def getHeight(self, x, z):
         """World coords x,z -> world coord y"""
-        landCoord = ((numpy.array([x, 0, z]) - self.coords) / self.scale) @ self.rotMat.T
+        landCoord = ((np.array([x, 0, z]) - self.coords) / self.scale) @ self.rotMat.T
         texr1 = max(0, min(landCoord[0], self.size[0]))
         tex1 = int(texr1)
         texr1 -= tex1
@@ -992,13 +991,13 @@ class VertPlane(VertObject):
     def __init__(self, *args, n=8, h1=[4, 0, 0], h2=[0, 8, 0],
                  norm=False, **ex):
         super().__init__(*args, **ex)
-        self.h1 = numpy.array(h1, dtype="float64")
-        self.h2 = numpy.array(h2, dtype="float64")
+        self.h1 = np.array(h1, dtype="float64")
+        self.h2 = np.array(h2, dtype="float64")
         if norm is False:
-            normal = numpy.cross(self.h1, self.h2)
-            normal /= numpy.linalg.norm(normal)
+            normal = np.cross(self.h1, self.h2)
+            normal /= np.linalg.norm(normal)
         else:
-            normal = numpy.array(norm, dtype="float64")
+            normal = np.array(norm, dtype="float64")
         self.normal = -normal
         if type(n) is int:
             self.n = (n,n)
@@ -1011,14 +1010,14 @@ class VertPlane(VertObject):
         n0,n1 = self.n
         m1 = self.h1/n0
         m2 = self.h2/n1
-        norm = numpy.repeat([self.normal], 3, 0)
+        norm = np.repeat([self.normal], 3, 0)
         for i in range(n0):
             for j in range(n1):
                 c = m1*i + m2*j
                 coords = [c, c + m2, c + m1]
-                uv = numpy.array([(i/n0, j/n1), (i/n0, (j+1)/n1), ((i+1)/n0, j/n1)])
+                uv = np.array([(i/n0, j/n1), (i/n0, (j+1)/n1), ((i+1)/n0, j/n1)])
                 coords2 = [c + m1 + m2, c + m1, c + m2]
-                uv2 = numpy.array([((i+1)/n0, (j+1)/n1),
+                uv2 = np.array([((i+1)/n0, (j+1)/n1),
                                    ((i+1)/n0, j/n1), (i/n0, (j+1)/n1)])
                 self.appendWedge(coords, norm, uv)
                 self.appendWedge(coords2, norm, uv2)
