@@ -941,11 +941,11 @@ class CombatMenu(Frame, ImgUtils.NPCanvas):
     def showRTVL(self, _=None):
         s = "Off Low Medium High".split(" ")
         self.rtvB["text"] = s[self.rtvA.get()]
-    def showVol(self, e=None):
+    def showVol(self, _=None):
         self.volB["text"] = str(self.volA.get())
         try: self.evtQ.put_nowait({"Vol":np.repeat(self.volA.get(), 2)})
         except Full: pass
-    def showVol2(self, e=None):
+    def showVol2(self, _=None):
         self.volD["text"] = str(self.volC.get())
 
     def setCL(self, _):
