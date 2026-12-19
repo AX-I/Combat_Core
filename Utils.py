@@ -38,7 +38,7 @@ _ARIAL, _ARIALBD = _FONTS[PLATFORM]
 
 def displayFPS(self):
     try: _ = self.textDraw
-    except:
+    except AttributeError:
         from PIL import ImageFont
         from ImgUtils import NPCanvas
         self.textDraw = NPCanvas(self.W,self.H)
