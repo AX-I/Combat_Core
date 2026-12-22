@@ -7,7 +7,7 @@ import Phys
 from IK import doArmIK
 
 def manageGrab(self):
-    for pn in self.actPlayers:
+    for pn in self.activeIds:
         updateGrab(self, pn)
 
 def updateGrab(self, pn):
